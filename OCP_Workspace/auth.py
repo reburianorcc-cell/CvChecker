@@ -14,7 +14,7 @@ def verify_login(username,password):
 def login_portal():
     _,center,_=st.columns([1,1.1,1])
     with center:
-        st.markdown('<div class="login-brand"><div class="login-icon">✓</div><div class="page-title">Welcome back</div><div class="page-subtitle">Sign in to manage CV evaluations</div></div>',unsafe_allow_html=True)
+        st.markdown('<div class="login-brand"><div class="login-icon">✓</div><div class="page-title">OCP Workspace</div><div class="page-subtitle">Sign in to access CV evaluations and the CIAC Fee Calculator</div></div>',unsafe_allow_html=True)
         with st.form("login_form"):
             username=st.text_input("Username",placeholder="Enter your username")
             password=st.text_input("Password",type="password",placeholder="Enter your password")

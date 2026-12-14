@@ -214,6 +214,8 @@ def inject_styles():
     [data-testid="stSidebar"] .st-key-nav_dashboard_active button,
     [data-testid="stSidebar"] .st-key-nav_new_idle button,
     [data-testid="stSidebar"] .st-key-nav_new_active button,
+    [data-testid="stSidebar"] .st-key-nav_ciac_idle button,
+    [data-testid="stSidebar"] .st-key-nav_ciac_active button,
     [data-testid="stSidebar"] .st-key-nav_saved_idle button,
     [data-testid="stSidebar"] .st-key-nav_saved_active button{
       width:100%!important;min-height:2.45rem!important;
@@ -229,6 +231,7 @@ def inject_styles():
     }
     [data-testid="stSidebar"] .st-key-nav_dashboard_active button,
     [data-testid="stSidebar"] .st-key-nav_new_active button,
+    [data-testid="stSidebar"] .st-key-nav_ciac_active button,
     [data-testid="stSidebar"] .st-key-nav_saved_active button{
       background:#e3efff!important;color:#0962d4!important;font-weight:650!important;
     }

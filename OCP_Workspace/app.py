@@ -331,23 +331,18 @@ def dashboard(records):
     st.caption(f"Showing {len(filtered)} of {total} candidates · {key_count} Key personnel")
     candidate_listing(filtered, "dash")
 
-st.set_page_config(page_title="CV Checker Admin",page_icon="📄",layout="wide",initial_sidebar_state="expanded")
+st.set_page_config(page_title="OCP Workspace",page_icon=":material/apps:",layout="wide",initial_sidebar_state="expanded")
 inject_styles(); require_login()
-try:
-    initialize_database()
-except RuntimeError as exc:
-    st.error(str(exc))
-    st.info("Local setup: use .streamlit/secrets.toml. Streamlit Cloud: paste the same TOML under App settings → Secrets, save it, then reboot the app.")
-    st.stop()
 
 with st.sidebar:
-    st.markdown('<div class="sidebar-brand"><span class="brand-mark">◉</span><span>Oriental Consultant<br>Philippines Inc.<small>CV Checker Portal</small></span></div>', unsafe_allow_html=True)
+    st.markdown('<div class="sidebar-brand"><span class="brand-mark">◉</span><span>Oriental Consultant<br>Philippines Inc.<small>OCP Workspace</small></span></div>', unsafe_allow_html=True)
 
     st.divider()
     # Button-based navigation: no radio circles or duplicate CSS-generated icons.
     navigation=[
         ("dashboard","CV Evaluations",":material/assignment_ind:"),
         ("new","New Evaluation",":material/note_add:"),
+        ("ciac", "CIAC Fee Calculator", ":material/calculate:"),
     ]
     for nav_id,nav_label,nav_icon in navigation:
         active=st.session_state.get("main_navigation","dashboard")==nav_id
@@ -357,11 +352,22 @@ with st.sidebar:
                 if nav_id=="new":
                     st.session_state.pop("reevaluate_id",None)
                 st.rerun()
-    st.caption("Build: CV-PREVIEW-REVIEW-20261019-B")
     page=st.session_state.get("main_navigation","dashboard")
     st.divider()
     st.caption("Signed in as Administrator")
     if st.button("↪ Log out",use_container_width=True): logout()
+
+if page == "ciac":
+    calculator = Path(__file__).resolve().parent / "tools" / "ciac" / "Calculator.html"
+    st.iframe(calculator, height="content")
+    st.stop()
+
+try:
+    initialize_database()
+except RuntimeError as exc:
+    st.error(str(exc))
+    st.info("Local setup: use .streamlit/secrets.toml. Streamlit Cloud: paste the same TOML under App settings → Secrets, save it, then reboot the app.")
+    st.stop()
 
 if page=="dashboard":
     dashboard(list_evaluations())
@@ -406,7 +412,7 @@ else:
             st.caption("Exports every saved evaluation, regardless of the filters below.")
         if st.session_state.get("all_evaluations_export"):
             st.download_button("Download All Records (.xlsx)", st.session_state["all_evaluations_export"],
-                file_name="CV_Checker_All_Evaluations.xlsx",
+                file_name="CV_Evaluation_Records.xlsx",
                 mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
                 key="download_all_excel")
             st.caption(f"Prepared {st.session_state.get('all_evaluations_count', 0)} candidate records.")

@@ -1,4 +1,6 @@
-# CV Checker Admin Portal
+# OCP Workspace
+
+Open **CV Evaluations**, **New Evaluation**, or **CIAC Fee Calculator** from the sidebar after signing in. The calculator runs without Supabase and exports the full fee report and the honoraria summary as PDFs.
 
 ## Run
 
@@ -11,7 +13,7 @@ streamlit run app.py
 
 1. Open your Supabase project and run `supabase_schema.sql` in SQL Editor.
 2. Confirm the existing Storage bucket is named exactly `File_Checker`.
-3. Copy `secrets.toml.example` to `.streamlit/secrets.toml` when running locally.
+3. Copy `.streamlit/secrets.toml.example` to `.streamlit/secrets.toml` when running locally.
 4. Enter your project URL and Supabase secret key. Never commit or publish the
    real secret key.
 5. On Streamlit Cloud, open **App settings → Secrets** and paste:
